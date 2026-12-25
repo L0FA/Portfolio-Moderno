@@ -43,6 +43,12 @@
 }
 
 @layer base {
+  html,
+  body {
+    /* Los anillos de la órbita giran y su caja rotada es más ancha que el círculo: clip corta el desborde
+       lateral sin crear un contenedor de scroll (con hidden, el navbar sticky dejaría de funcionar). */
+    overflow-x: clip;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;

@@ -26,7 +26,8 @@ export const OrbitingStack = () => {
   const [sel, setSel] = useState(null);
   return (
     <div className="flex flex-col items-center gap-8 sm:flex-row sm:gap-10">
-      <div className="orbit-wrap relative aspect-square w-full max-w-[22rem] shrink-0">
+      {/* El ancho deja margen para la mitad de nodo que sobresale del anillo exterior */}
+      <div className="orbit-wrap relative aspect-square w-[calc(100%-2.5rem)] max-w-[22rem] shrink-0">
         {/* Centro: halo en el acento */}
         <div aria-hidden="true" className="absolute top-1/2 left-1/2 flex size-14 -translate-1/2 items-center justify-center rounded-full border border-primary/40 bg-surface">
           <span className="absolute inset-0 rounded-full bg-primary/25 blur-xl" />
