@@ -1,1 +1,76 @@
-{ "posiciones": [], "educacion": [], "certificaciones": [] }
+{
+  "posiciones": [
+    {
+      "company": "Independiente",
+      "role": "Desarrollador Web Full Stack Freelance",
+      "description": "Diseño y desarrollo de landing pages a medida para clientes, de la planificación a la publicación. Part-time, en paralelo con otros trabajos.",
+      "inicio": "2023-01",
+      "fin": null
+    },
+    {
+      "company": "Carrefour Argentina",
+      "role": "Empleado Polivalente",
+      "description": "Puesto polivalente en sucursal: atención en caja, reposición y orden de góndolas, recepción y control de pedidos de proveedores, actualización de precios y revisión de productos. Apertura y cierre de tienda, con arqueo y conteo de dinero.",
+      "inicio": "2026-09",
+      "fin": "2026-11"
+    },
+    {
+      "company": "Starbucks Coffee Argentina",
+      "role": "Atención al Cliente",
+      "description": "Atención al cliente en un entorno de alta demanda y trabajo en equipo. Capacitación de personal nuevo en los procesos del local.",
+      "inicio": "2025-01",
+      "fin": "2026-01"
+    },
+    {
+      "company": "Billabong Argentina",
+      "role": "Atención al cliente",
+      "description": "Atención al cliente y ventas en el local de Distrito Arcos, con rotación en caja, carga y descarga de mercadería y orden del salón. Capacitación de personal nuevo en los procesos del local.",
+      "inicio": "2024-11",
+      "fin": "2025-03"
+    },
+    {
+      "company": "Administración Mabresama",
+      "role": "Grabador de datos",
+      "description": "Organización de expensas físicas y virtuales, documentación, manejo de sistemas administrativos (AdminProp) y creación de páginas web.",
+      "inicio": "2023-01",
+      "fin": "2025-01"
+    },
+    {
+      "company": "ATOMPROTECT",
+      "role": "Grabador de datos",
+      "description": "Construcción de los mapas de sucursales con la API de Google Maps, agilizando procesos que antes eran lentos. Gestión y orden de documentación e información digital, en modalidad remota.",
+      "inicio": "2022-01",
+      "fin": "2023-01"
+    }
+  ],
+  "educacion": [
+    {
+      "company": "Universidad de Buenos Aires",
+      "role": "Ingeniería en Informática",
+      "description": "En curso (CBC).",
+      "inicio": "2026-11",
+      "fin": null
+    },
+    {
+      "company": "Centro de e-Learning UTN FRBA",
+      "role": "Desarrollador Web Full Stack",
+      "description": "",
+      "inicio": "2023-08",
+      "fin": "2024-08"
+    },
+    {
+      "company": "Escuela Secundaria María Claudia Falcone",
+      "role": "Bachiller en Comunicación Social",
+      "description": "",
+      "inicio": "2018-03",
+      "fin": "2022-12"
+    }
+  ],
+  "certificaciones": [
+    { "nombre": "Diplomatura en Programación Web Full Stack", "emisor": "UTN.BA · Extensión Universitaria", "fecha": "2024-06" },
+    { "nombre": "Programador Web Inicial — Front End Developer", "emisor": "UTN.BA · Extensión Universitaria", "fecha": "2024-02" },
+    { "nombre": "Claude Code 101", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11" },
+    { "nombre": "Claude 101", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11" },
+    { "nombre": "Introduction to Claude Cowork", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11" }
+  ]
+}

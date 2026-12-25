@@ -225,6 +225,7 @@ export const experiencia = [
     period: "2023 — 2024",
     role: "Diplomatura en Desarrollo Web Full Stack",
     company: "Universidad Tecnológica Nacional — FRBA",
+    linkedin: "Centro de e-Learning UTN FRBA",
     description: "Formación en desarrollo Front-End y Back-End.",
     technologies: ["React", "TypeScript", "Next.js", "Angular", "Node.js", "Express", "MongoDB", "Python"],
   },
@@ -232,6 +233,7 @@ export const experiencia = [
     period: "2022 — 2023",
     role: "Data Entry y mapas virtuales",
     company: "Atom Protect",
+    linkedin: "ATOMPROTECT",
     description:
       "Gestión de datos y construcción de mapas de sucursales con la API de Google Maps, optimizando flujos de trabajo y la integridad de la información geoespacial.",
     technologies: ["Google Maps API", "MySQL", "Excel", "Google Sheets", "Python"],

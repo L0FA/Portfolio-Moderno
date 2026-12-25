@@ -14,7 +14,10 @@ const coincide = (m, l) => {
 };
 
 const anio = (yyyymm) => yyyymm?.slice(0, 4);
-const periodo = (l) => `${anio(l.inicio) ?? "?"} — ${l.fin ? anio(l.fin) : "Presente"}`;
+const periodo = (l) => {
+  const fin = l.fin ? anio(l.fin) : "Presente";
+  return fin === anio(l.inicio) ? fin : `${anio(l.inicio) ?? "?"} — ${fin}`;
+};
 
 const usadas = new Set();
 const importadas = [...linkedin.posiciones, ...linkedin.educacion].map((l) => {
@@ -24,10 +27,11 @@ const importadas = [...linkedin.posiciones, ...linkedin.educacion].map((l) => {
 });
 
 // Las manuales sin par en LinkedIn ordenan por el primer año de su `period`.
-const resto = manuales.filter((m) => !usadas.has(m)).map((m) => ({ orden: m.period.match(/\d{4}/)?.[0] ?? "", ...m }));
+const resto = manuales.filter((m) => !usadas.has(m)).map((m) => ({ orden: m.period?.match(/\d{4}/)?.[0] ?? "", ...m }));
 
+// Para esconder una entrada de LinkedIn sin borrarla: { company: "<empresa>", oculto: true } en `experiencia`.
 // Más reciente primero por año; a igual año, la que sigue en curso arriba; después el mes (si LinkedIn lo trajo).
-export const experiencia = [...importadas, ...resto].sort(
+export const experiencia = [...importadas, ...resto].filter((e) => !e.oculto).sort(
   (a, b) =>
     b.orden.slice(0, 4).localeCompare(a.orden.slice(0, 4)) ||
     b.period.includes("Presente") - a.period.includes("Presente") ||

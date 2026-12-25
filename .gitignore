@@ -27,3 +27,6 @@ dist-ssr
 
 # Lo genera scripts/sync-github.mjs en cada dev/build
 src/data/github.json
+
+# Exports de LinkedIn (datos personales): se leen en local, no se publican
+linkedin/
