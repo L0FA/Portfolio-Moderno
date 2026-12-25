@@ -31,6 +31,33 @@ export const redes = [
 export const proyectos = [
   { gh: "nuestro-rincon", oculto: true }, // privado, nunca se publica
   {
+    gh: "TPM",
+    title: "TPM+",
+    summary:
+      "Sitio y plataforma para un estudio creativo musical: landing pública y espacios privados donde cada cliente sigue su proyecto.",
+    highlights: [
+      "Landing en Astro: React solo en los componentes que necesitan interacción",
+      "Login con Clerk y espacios privados por cliente renderizados en el servidor",
+      "Cobros por planes (pago único, seña y saldo, cuotas), link de pago y registro en ARS y USD",
+    ],
+    tags: ["Astro", "React", "Clerk", "Neon", "Tailwind CSS", "shadcn/ui"],
+    image: "/projects/tpm.webp",
+    status: "Cliente · repo privado",
+  },
+  {
+    gh: "loopmark-saas-boilerplate",
+    title: "Loopmark",
+    summary:
+      "Kit de código para lanzar un SaaS: tienda bilingüe, autenticación propia y un dashboard de feedback de clientes como demo.",
+    highlights: [
+      "Autenticación sin terceros: contraseñas con scrypt y sesiones en cookies HTTP-only",
+      "SQLite nativo de Node en local y Neon Postgres en producción, con la misma capa de datos",
+      "17 componentes accesibles sobre Radix, con temas claro y oscuro",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Neon", "Zod"],
+    image: "/projects/loopmark.webp",
+  },
+  {
     gh: "aprende-programando",
     title: "Aprende Programando",
     fecha: "2026-04-11",
