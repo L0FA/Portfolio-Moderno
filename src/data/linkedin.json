@@ -67,10 +67,10 @@
     }
   ],
   "certificaciones": [
-    { "nombre": "Diplomatura en Programación Web Full Stack", "emisor": "UTN.BA · Extensión Universitaria", "fecha": "2024-06" },
-    { "nombre": "Programador Web Inicial — Front End Developer", "emisor": "UTN.BA · Extensión Universitaria", "fecha": "2024-02" },
-    { "nombre": "Claude Code 101", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11" },
-    { "nombre": "Claude 101", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11" },
-    { "nombre": "Introduction to Claude Cowork", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11" }
+    { "nombre": "Diplomatura en Programación Web Full Stack", "emisor": "UTN.BA · Extensión Universitaria", "fecha": "2024-06", "url": "https://sysgestion.frba.utn.edu.ar", "codigo": "CER-OPHEC6AJ-98649" },
+    { "nombre": "Programador Web Inicial — Front End Developer", "emisor": "UTN.BA · Extensión Universitaria", "fecha": "2024-02", "url": "https://sysgestion.frba.utn.edu.ar", "codigo": "CER-OD1MC9Y2-110082" },
+    { "nombre": "Claude Code 101", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11", "url": "https://academy.claude.com" },
+    { "nombre": "Claude 101", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11", "url": "https://academy.claude.com" },
+    { "nombre": "Introduction to Claude Cowork", "emisor": "Claude Academy · Anthropic", "fecha": "2026-11", "url": "https://academy.claude.com" }
   ]
 }

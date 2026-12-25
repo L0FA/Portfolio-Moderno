@@ -49,6 +49,11 @@ export const Experiencia = () => {
                   {c.emisor}
                   {c.fecha && ` · ${c.fecha.slice(0, 4)}`}
                 </p>
+                {c.codigo && (
+                  <p className="font-mono text-xs text-muted-foreground">
+                    ID de credencial: <span className="select-all text-foreground">{c.codigo}</span>
+                  </p>
+                )}
                 {c.url && (
                   <a
                     href={c.url}
@@ -56,7 +61,7 @@ export const Experiencia = () => {
                     rel="noopener noreferrer"
                     className="group/link mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary hover:text-primary-hover"
                   >
-                    <span className="link-draw">Ver credencial</span>
+                    <span className="link-draw">Verificar credencial</span>
                     <ArrowUpRight size={16} className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                   </a>
                 )}

@@ -66,7 +66,8 @@ const importar = (dir) => ({
     nombre: r.Name,
     emisor: r.Authority,
     fecha: fecha(r["Started On"]),
-    url: r.Url || undefined,
+    url: r.Url || undefined, // "Mostrar credencial" de LinkedIn
+    codigo: r["License Number"] || undefined, // ID de credencial, para validarla en la web del emisor
   })),
 });
 

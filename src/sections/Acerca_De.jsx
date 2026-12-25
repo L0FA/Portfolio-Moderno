@@ -6,7 +6,7 @@ import { perfil, stack } from "@/data/portfolio";
 
 export const Acerca_De = () => (
   <Section id="sobre-mi" eyebrow="Sobre mí" title="Pensamiento lógico, foco en resultados concretos">
-    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
       <div className="space-y-4 text-base leading-7 text-muted-foreground">
         {perfil.bio.map((p) => (
           <p key={p}>{p}</p>
