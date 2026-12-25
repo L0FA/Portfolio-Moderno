@@ -251,7 +251,16 @@ export const experiencia = [
 ];
 
 // Citas textuales: no editar sin autorización de cada persona.
+// `iniciales` (opcional) pisa las calculadas; `destacado: true` ocupa el ancho de las dos columnas.
 export const testimonios = [
+  {
+    quote:
+      "Santi nos ayudó a conseguir repercusión con su asesoramiento y ayuda, escuchando nuestras propuestas y nosotros las suyas hasta llegar a un acuerdo económico y de conveniencia que nos sirvió en la exposición del proyecto.",
+    author: "Julieta Rodriguez y Benjamin Reynal",
+    role: "TPM",
+    iniciales: "J·B",
+    destacado: true,
+  },
   {
     quote:
       "Trabajar con Santiago fue una experiencia excelente. Supo entender nuestras necesidades desde el primer momento y transformar nuestras ideas en un sitio funcional y moderno. Su conocimiento técnico y su capacidad para organizar la información hicieron que todo el proyecto se realizara de forma rápida y eficiente.",
