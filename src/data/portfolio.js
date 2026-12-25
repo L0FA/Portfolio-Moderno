@@ -202,6 +202,16 @@ export const stack = [
       { nombre: "Python", icono: "python" },
     ],
   },
+  {
+    area: "Inteligencia Artificial",
+    items: [
+      { nombre: "Claude", icono: "claude" },
+      { nombre: "Claude Code", icono: "claude" },
+      { nombre: "Claude Cowork", icono: "anthropic" },
+      { nombre: "Prompting" },
+      { nombre: "Desarrollo asistido por IA" },
+    ],
+  },
 ];
 
 export const experiencia = [

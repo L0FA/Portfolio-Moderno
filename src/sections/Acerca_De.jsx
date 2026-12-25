@@ -16,7 +16,7 @@ export const Acerca_De = () => (
     </div>
 
     {/* La órbita es decorativa; el detalle por área es el contenido real (y lo que leen los lectores de pantalla). */}
-    <dl className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+    <dl className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {stack.map((s) => (
         <div key={s.area}>
           <Decode as="dt" text={s.area} className="font-mono text-xs uppercase tracking-widest text-muted-foreground" />

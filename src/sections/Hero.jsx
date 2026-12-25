@@ -28,7 +28,6 @@ export const Hero = () => {
   const horaBA = useHoraBA();
   return (
     <section id="top" className="relative pt-16">
-      <div aria-hidden="true" className="aurora" />
       <DotGrid />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1fr_20rem] lg:gap-16">
         <div>
