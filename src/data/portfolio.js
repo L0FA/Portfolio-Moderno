@@ -1,15 +1,26 @@
-// Todo el contenido del sitio vive acá. Para sumar un proyecto, agregá un objeto a `proyectos`
-// y su captura (16:9, .webp) en /public/projects. `demo` y `repo` son opcionales: si faltan, el link no se muestra.
-// `fecha` ("AAAA-MM-DD", inicio del proyecto) ordena la grilla, el más reciente primero; se muestra como mes y año.
+// Todo el contenido escrito a mano vive acá.
+//
+// Proyectos: la lista sale sola de GitHub (scripts/sync-github.mjs, corre en cada build y una vez por día en CI).
+// Públicos aparecen todos; privados solo si tienen homepage. Las entradas de `proyectos` son una capa encima:
+// `gh` es el nombre del repo y todo lo que pongas pisa lo que trae GitHub (title, summary, highlights, tags,
+// image, fecha, status, demo). Sin `gh`, la entrada es un proyecto que no está en GitHub.
+// Ocultar un proyecto hasta que esté pulido: `oculto: true` acá, o el topic "oculto" en el repo de GitHub.
+// `image`: captura 16:9 .webp en /public/projects; sin ella se usa la vista previa de GitHub (o un placeholder).
+// `fecha` ("AAAA-MM-DD", inicio del proyecto) ordena la grilla; si falta, se usa la creación del repo.
 // `esteSitio: true` marca a este portfolio: su "Ver sitio" avisa "Ya estás ahí" en vez de abrir otra pestaña.
-// `status` (opcional) es una etiqueta para proyectos sin link público, por ejemplo "En desarrollo · repo privado".
 
 export const perfil = {
   nombre: "Santiago López Fabbri",
   rol: "Desarrollador Full Stack",
   ubicacion: "Buenos Aires, Argentina",
   email: "santiagolopez@portfolioslf.com",
-  cv: "/CVSLF.pdf",
+  cv: "/CV_SLF.pdf",
+  bio: [
+    "Soy desarrollador Full Stack, formado en la Universidad Tecnológica Nacional. Construyo productos completos: el modelo de datos, la API, la interfaz y el deploy, y los mantengo después de publicarlos.",
+    "Vengo de la administración de datos, y eso se nota en cómo trabajo: cuido la integridad de la información y la seguridad, y busco que cada decisión técnica responda a una necesidad real.",
+    "Hoy trabajo principalmente con React, Next.js y Node.js, y llevo esos productos a mobile y escritorio con Expo y Tauri, compartiendo una sola base de código. En paralelo armo landing pages a medida para clientes.",
+    "Fuera de eso, construyo proyectos propios para probar tecnologías nuevas y sigo de cerca el diseño digital, que me ayuda a unir lo técnico con lo visual.",
+  ],
 };
 
 export const redes = [
@@ -18,7 +29,9 @@ export const redes = [
 ];
 
 export const proyectos = [
+  { gh: "nuestro-rincon", oculto: true }, // privado, nunca se publica
   {
+    gh: "aprende-programando",
     title: "Aprende Programando",
     fecha: "2026-04-11",
     summary:
@@ -30,10 +43,10 @@ export const proyectos = [
     ],
     tags: ["Next.js", "React", "Express", "Prisma", "Turso", "Tailwind CSS"],
     image: "/projects/aprende-programando.webp",
-    demo: "https://www.aprendeprogramando.portfolioslf.com",
-    repo: "https://github.com/L0FA/aprende-programando",
   },
   {
+    // Privado sin homepage: no aparece hasta que tenga sitio publicado. El texto queda listo para ese momento.
+    gh: "Hide",
     title: "Hide",
     fecha: "2026-11-13",
     summary:
@@ -48,6 +61,7 @@ export const proyectos = [
     status: "En desarrollo · repo privado",
   },
   {
+    gh: "GamersList", // ídem Hide
     title: "GamersList",
     fecha: "2026-09-26",
     summary:
@@ -62,6 +76,7 @@ export const proyectos = [
     status: "En desarrollo · código privado",
   },
   {
+    gh: "L0FAChat",
     title: "L0FAChat",
     fecha: "2026-04-06",
     summary:
@@ -73,9 +88,9 @@ export const proyectos = [
     ],
     tags: ["React 19", "Socket.io", "Express", "Turso", "Tailwind CSS 4", "Vite"],
     image: "/projects/l0fachat.webp",
-    repo: "https://github.com/L0FA/chat-en-vivo",
   },
   {
+    gh: "popcorn",
     title: "Popcorn",
     fecha: "2026-04-18",
     summary:
@@ -87,10 +102,9 @@ export const proyectos = [
     ],
     tags: ["React", "Vite", "Tailwind CSS", "API REST"],
     image: "/projects/popcorn.webp",
-    demo: "https://popcorn.portfolioslf.com",
-    repo: "https://github.com/L0FA/popcorn",
   },
   {
+    gh: "Portfolio-Moderno",
     title: "Portfolio",
     fecha: "2026-03-30",
     summary:
@@ -103,16 +117,64 @@ export const proyectos = [
     tags: ["React 19", "Vite", "Tailwind CSS 4", "EmailJS"],
     image: "/projects/portfolio.webp",
     esteSitio: true, // "Ver sitio" no navega: avisa "Ya estás ahí"
-    demo: "https://portfolioslf.com",
-    repo: "https://github.com/L0FA/Portfolio-Moderno",
   },
 ];
 
+// Para sumar una tecnología: agregá { nombre, icono } en su área. `icono` es el slug de https://simpleicons.org
+// (el que figura en la URL del ícono); sin `icono` se muestra solo el nombre.
 export const stack = [
-  { area: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML y CSS"] },
-  { area: "Backend", items: ["Node.js", "Express", "Socket.io", "Prisma", "APIs REST", "JWT"] },
-  { area: "Datos", items: ["MySQL", "MongoDB", "SQLite / Turso", "Excel avanzado"] },
-  { area: "Herramientas", items: ["Git", "GitHub Actions", "Vite", "Python"] },
+  {
+    area: "Frontend",
+    items: [
+      { nombre: "React", icono: "react" },
+      { nombre: "Next.js", icono: "nextdotjs" },
+      { nombre: "TypeScript", icono: "typescript" },
+      { nombre: "JavaScript", icono: "javascript" },
+      { nombre: "Tailwind CSS", icono: "tailwindcss" },
+      { nombre: "HTML y CSS", icono: "html5" },
+    ],
+  },
+  {
+    area: "Mobile y escritorio",
+    items: [
+      { nombre: "React Native", icono: "react" },
+      { nombre: "Expo", icono: "expo" },
+      { nombre: "Tauri", icono: "tauri" },
+    ],
+  },
+  {
+    area: "Backend",
+    items: [
+      { nombre: "Node.js", icono: "nodedotjs" },
+      { nombre: "Express", icono: "express" },
+      { nombre: "Fastify", icono: "fastify" },
+      { nombre: "Socket.io", icono: "socketdotio" },
+      { nombre: "Prisma", icono: "prisma" },
+      { nombre: "JWT", icono: "jsonwebtokens" },
+      { nombre: "APIs REST" },
+    ],
+  },
+  {
+    area: "Datos",
+    items: [
+      { nombre: "PostgreSQL", icono: "postgresql" },
+      { nombre: "Supabase", icono: "supabase" },
+      { nombre: "MySQL", icono: "mysql" },
+      { nombre: "MongoDB", icono: "mongodb" },
+      { nombre: "SQLite / Turso", icono: "turso" },
+      { nombre: "Excel avanzado" },
+    ],
+  },
+  {
+    area: "Herramientas",
+    items: [
+      { nombre: "Git", icono: "git" },
+      { nombre: "GitHub Actions", icono: "githubactions" },
+      { nombre: "Turborepo", icono: "turborepo" },
+      { nombre: "Vite", icono: "vite" },
+      { nombre: "Python", icono: "python" },
+    ],
+  },
 ];
 
 export const experiencia = [

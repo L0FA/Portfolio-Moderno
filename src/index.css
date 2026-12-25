@@ -156,7 +156,33 @@ a:focus-visible .link-draw {
   background-color: var(--color-primary);
 }
 
+/* Órbita del stack (OrbitingStack.jsx): el anillo gira con transform; cada ícono contragira para quedar derecho.
+   El centrado usa la propiedad translate (Tailwind 4), así no choca con la rotación. */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit,
+.orbit-item {
+  animation: orbit var(--dur) linear infinite;
+}
+.orbit-item,
+.orbit-rev {
+  animation-direction: reverse;
+}
+.orbit-rev .orbit-item {
+  animation-direction: normal;
+}
+.orbit-wrap:hover .orbit,
+.orbit-wrap:hover .orbit-item {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .orbit-item {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

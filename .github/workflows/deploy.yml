@@ -3,6 +3,9 @@ name: Deploy a Hostinger
 on:
   push:
     branches: [main]
+  # Una vez por día (06:00 ART) para levantar repos nuevos o actualizados sin tocar este repo.
+  schedule:
+    - cron: "0 9 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -24,8 +27,10 @@ jobs:
       - run: npm run lint
 
       # Las claves de EmailJS se incrustan en la build; sin ellas el formulario muestra el error.
+      # GH_PORTFOLIO_TOKEN: fine-grained de solo lectura (Metadata) sobre todos tus repos; el prebuild trae los proyectos.
       - run: npm run build
         env:
+          GH_PORTFOLIO_TOKEN: ${{ secrets.GH_PORTFOLIO_TOKEN }}
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}

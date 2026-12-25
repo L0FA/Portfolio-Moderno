@@ -5,7 +5,8 @@ import { Decode } from "@/components/Decode";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { Tag } from "@/components/Tag";
-import { proyectos, redes } from "@/data/portfolio";
+import { redes } from "@/data/portfolio";
+import { proyectos } from "@/data/proyectos";
 
 // Guarda la posición del cursor en variables CSS; el borde iluminado (.spotlight) la sigue.
 const track = (e) => {
@@ -16,8 +17,7 @@ const track = (e) => {
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
-// Más reciente primero. "AAAA-MM-DD" se interpreta en UTC, por eso el formato también usa UTC.
-const ordenados = [...proyectos].sort((a, b) => b.fecha.localeCompare(a.fecha));
+// "AAAA-MM-DD" se interpreta en UTC, por eso el formato también usa UTC.
 const mesAnio = new Intl.DateTimeFormat("es-AR", { month: "short", year: "numeric", timeZone: "UTC" });
 
 // Globito chico sobre el link: el contenedor centra, el hijo anima (rise usa transform y pisaría el centrado).
@@ -30,7 +30,7 @@ const YaEstasAhi = () => (
 );
 
 const ProjectCard = ({ p, delay }) => {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(!p.image); // sin imagen no hay nada que esperar
   const [open, setOpen] = useState(false); // en pantallas táctiles el overlay se abre tocando la imagen
   const [aviso, setAviso] = useState(null); // { en: "overlay" | "link", n } para el proyecto que es este sitio
   const hasLinks = Boolean(p.demo || p.repo);
@@ -68,7 +68,14 @@ const ProjectCard = ({ p, delay }) => {
         } ${hasLinks ? "cursor-pointer" : ""}`}
         onClick={hasLinks ? () => setOpen((v) => !v) : undefined}
       >
+        {/* Sin captura ni vista previa de GitHub (repos privados): el nombre sobre el fondo hace de portada */}
+        {!p.image && (
+          <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center p-6 text-center font-mono text-2xl text-muted-foreground">
+            {p.title}
+          </span>
+        )}
         <img
+          hidden={!p.image}
           src={p.image}
           alt={`Captura de ${p.title}`}
           loading="lazy"
@@ -115,6 +122,12 @@ const ProjectCard = ({ p, delay }) => {
         <div className="space-y-2">
           <p className="flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted-foreground">
             <Decode text={mesAnio.format(new Date(p.fecha))} />
+            {p.actualizado && p.actualizado.slice(0, 7) !== p.fecha.slice(0, 7) && (
+              <>
+                <span aria-hidden="true">·</span>
+                <Decode text={`actualizado ${mesAnio.format(new Date(p.actualizado))}`} />
+              </>
+            )}
             {p.status && (
               <>
                 <span aria-hidden="true">·</span>
@@ -177,8 +190,8 @@ export const Proyectos = () => {
       intro="Aplicaciones que diseñé y desarrollé de punta a punta: arquitectura, backend, interfaz y deploy."
     >
       <div className="grid gap-6 md:grid-cols-2">
-        {ordenados.map((p, i) => (
-          <ProjectCard key={p.title} p={p} delay={(i % 2) * 100} />
+        {proyectos.map((p, i) => (
+          <ProjectCard key={p.gh ?? p.title} p={p} delay={(i % 2) * 100} />
         ))}
       </div>
       <a

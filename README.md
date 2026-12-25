@@ -23,28 +23,30 @@ VITE_EMAILJS_PUBLIC_KEY=...
 
 La plantilla de EmailJS usa las variables `{{Nombre}}`, `{{Email}}` y `{{Mensaje}}`.
 
-## Sumar un proyecto
+## Proyectos (sincronizados con GitHub)
 
-Todo el contenido (proyectos, experiencia, stack, testimonios, redes) está en `src/data/portfolio.js`.
+La grilla se arma sola desde GitHub: `scripts/sync-github.mjs` corre antes de cada `dev`/`build` y escribe `src/data/github.json` (no se versiona). En CI corre además una vez por día, así un repo nuevo o actualizado aparece sin tocar este repo.
 
-1. Guardá una captura 16:9 en `public/projects/<nombre>.webp` (1280 px de ancho alcanza).
-2. Agregá un objeto al array `proyectos`:
+- Repos públicos: aparecen todos (sin forks ni el repo de perfil).
+- Repos privados: solo si tienen *homepage* (sitio publicado). El código privado nunca se linkea.
+- Ocultar uno hasta que esté pulido: topic `oculto` en el repo de GitHub, o `oculto: true` en su entrada de `src/data/portfolio.js`.
+- Mejorar la tarjeta: en `proyectos` de `portfolio.js`, una entrada con `gh: "<nombre-del-repo>"` pisa lo que trae GitHub (`title`, `summary`, `highlights`, `tags`, `image`, `fecha`, `status`). La captura va en `public/projects/<nombre>.webp` (16:9); sin ella se usa la vista previa del repo.
 
-```js
-{
-  title: "Nombre",
-  summary: "Una oración: qué es y para quién.",
-  highlights: ["Qué resolviste", "Cómo", "Un dato concreto"],
-  tags: ["React", "Node.js"],
-  fecha: "2026-12-01",   // inicio del proyecto; ordena la grilla (más reciente primero)
-  image: "/projects/nombre.webp",
-  demo: "https://...",   // opcional
-  repo: "https://...",   // opcional
-  status: "En desarrollo · repo privado", // opcional, para proyectos sin link público
-}
-```
+Token: en local se usa el de `gh auth login`; en CI, el secret `GH_PORTFOLIO_TOKEN` (fine-grained, solo lectura, permiso *Metadata* sobre todos tus repos). Sin él, el deploy falla en vez de publicar un portfolio vacío.
 
-Si `demo` o `repo` no existen, el link no se muestra. Con al menos uno de los dos, al pasar el mouse (o tocar la imagen en mobile) aparece el overlay con los botones.
+## Experiencia y certificaciones (desde LinkedIn)
+
+LinkedIn no ofrece API para leer el propio perfil, así que se importa el export oficial:
+
+1. LinkedIn → Configuración → Privacidad de datos → Obtener una copia de tus datos.
+2. Descomprimí el archivo y corré `npm run linkedin -- <carpeta>`.
+3. Revisá el diff de `src/data/linkedin.json` y commiteá.
+
+Las entradas de `experiencia` en `portfolio.js` pisan a la de LinkedIn de la misma empresa (tu texto y tecnologías ganan); lo nuevo aparece con el texto de LinkedIn. Las certificaciones se muestran al final de Experiencia.
+
+## Bio y stack
+
+La bio (`perfil.bio`) y el stack (`stack`) están en `portfolio.js`. Para sumar una tecnología: `{ nombre, icono }`, con `icono` = slug de [simpleicons.org](https://simpleicons.org). Aparece en la lista y en la órbita de "Sobre mí".
 
 ## Estructura
 

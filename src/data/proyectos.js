@@ -1,0 +1,29 @@
+// Lista final de proyectos: lo que trae GitHub (github.json, lo genera scripts/sync-github.mjs)
+// con lo escrito a mano en portfolio.js encima. Una entrada manual con `gh` pisa los campos de ese repo;
+// sin `gh` es un proyecto que no está en GitHub y se muestra tal cual.
+import repos from "./github.json";
+import { proyectos as manuales } from "./portfolio";
+
+// "aprende-programando" → "Aprende Programando"; las siglas ("TPM") quedan igual.
+const titulo = (nombre) => nombre.split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+const desdeGithub = repos.map((r) => {
+  const m = manuales.find((p) => p.gh === r.gh) ?? {};
+  return {
+    title: titulo(r.gh),
+    highlights: [],
+    // shortcut: los topics de GitHub hacen de tags (máx. 6); para elegirlos bien, poné `tags` en portfolio.js.
+    tags: r.topics.length ? r.topics.slice(0, 6) : r.lenguaje ? [r.lenguaje] : [],
+    status: r.privado ? "Repo privado" : undefined,
+    ...r,
+    ...m,
+    oculto: Boolean(m.oculto ?? r.oculto),
+  };
+});
+
+const soloManuales = manuales.filter((p) => !p.gh);
+
+// Más reciente primero; las fechas son "AAAA-MM-DD".
+export const proyectos = [...desdeGithub, ...soloManuales]
+  .filter((p) => !p.oculto)
+  .sort((a, b) => b.fecha.localeCompare(a.fecha));
