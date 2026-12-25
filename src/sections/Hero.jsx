@@ -1,5 +1,6 @@
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
+import { BorderBeam } from "@/components/BorderBeam";
 import { Button } from "@/components/Button";
 import { Decode } from "@/components/Decode";
 import { DotGrid } from "@/components/DotGrid";
@@ -27,6 +28,7 @@ export const Hero = () => {
   const horaBA = useHoraBA();
   return (
     <section id="top" className="relative pt-16">
+      <div aria-hidden="true" className="aurora" />
       <DotGrid />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1fr_20rem] lg:gap-16">
         <div>
@@ -89,11 +91,14 @@ export const Hero = () => {
         </div>
 
         <figure className="animate-rise mx-auto w-full max-w-xs [animation-delay:300ms] lg:max-w-none">
-          <PortraitReveal
-            src="/Perfil.jpeg"
-            alt={`Retrato de ${perfil.nombre}`}
-            className="rounded-lg border border-border bg-surface"
-          />
+          <div className="relative rounded-lg">
+            <PortraitReveal
+              src="/Perfil.jpeg"
+              alt={`Retrato de ${perfil.nombre}`}
+              className="rounded-lg border border-border bg-surface"
+            />
+            <BorderBeam size={96} duration={9} />
+          </div>
           <figcaption className="mt-4 space-y-1 text-sm">
             <span className="flex items-center gap-2 text-foreground">
               <span className="size-2 rounded-full bg-success" aria-hidden="true" />

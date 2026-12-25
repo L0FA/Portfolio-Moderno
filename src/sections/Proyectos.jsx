@@ -8,11 +8,21 @@ import { Tag } from "@/components/Tag";
 import { redes } from "@/data/portfolio";
 import { proyectos } from "@/data/proyectos";
 
-// Guarda la posición del cursor en variables CSS; el borde iluminado (.spotlight) la sigue.
+// Guarda la posición del cursor en variables CSS: el borde iluminado (.spotlight) la sigue y,
+// con mouse, la tarjeta se inclina hasta 4° hacia el cursor (.tilt). En táctil no se inclina.
 const track = (e) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  el.style.setProperty("--x", `${x}px`);
+  el.style.setProperty("--y", `${y}px`);
+  if (e.pointerType !== "mouse") return;
+  el.style.setProperty("--ry", `${(x / r.width - 0.5) * 8}deg`);
+  el.style.setProperty("--rx", `${(0.5 - y / r.height) * 8}deg`);
+};
+const untilt = (e) => {
+  e.currentTarget.style.setProperty("--rx", "0deg");
+  e.currentTarget.style.setProperty("--ry", "0deg");
 };
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -59,7 +69,8 @@ const ProjectCard = ({ p, delay }) => {
       as="article"
       delay={delay}
       onPointerMove={track}
-      className="spotlight group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface focus-within:border-primary/40"
+      onPointerLeave={untilt}
+      className="spotlight tilt group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface focus-within:border-primary/40"
     >
       {/* El fondo hace de skeleton hasta que carga la imagen */}
       <div
@@ -70,7 +81,7 @@ const ProjectCard = ({ p, delay }) => {
       >
         {/* Sin captura ni vista previa de GitHub (repos privados): el nombre sobre el fondo hace de portada */}
         {!p.image && (
-          <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center p-6 text-center font-mono text-2xl text-muted-foreground">
+          <span aria-hidden="true" className="cover-placeholder absolute inset-0 flex items-center justify-center p-6 text-center font-mono text-2xl text-foreground transition-transform duration-700 group-hover:scale-[1.02]">
             {p.title}
           </span>
         )}

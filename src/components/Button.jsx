@@ -1,5 +1,5 @@
 const variants = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+  primary: "shine relative bg-primary text-primary-foreground hover:bg-primary-hover",
   secondary: "border border-border text-foreground hover:border-primary/60 hover:bg-surface-2",
 };
 

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Sistema: escala de 4 px (unidades de Tailwind), un radio (rounded-lg), un acento. Sin sombras. */
+/* Sistema: escala de 4 px (unidades de Tailwind), un radio (rounded-lg), un acento. Profundidad solo con luz del acento (halos, brillo), nunca sombras grises. */
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
@@ -178,10 +178,114 @@ a:focus-visible .link-draw {
 .orbit-wrap:hover .orbit-item {
   animation-play-state: paused;
 }
+/* Aurora del hero: dos halos en el acento que derivan lento. Gradientes sin filter: blur, por rendimiento. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 65%);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.aurora::before {
+  top: -32vmax;
+  left: -12vmax;
+}
+.aurora::after {
+  right: -18vmax;
+  bottom: -38vmax;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 14%, #6366f1 10%), transparent 65%);
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+}
+:root[data-theme="light"] .aurora {
+  opacity: 0.6;
+}
+@keyframes drift {
+  to {
+    transform: translate(10vmax, 6vmax) scale(1.15);
+  }
+}
+
+/* Border Beam (BorderBeam.jsx): la máscara deja ver solo el borde; el haz lo recorre con offset-path. */
+.beam-mask {
+  mask-image: linear-gradient(transparent, transparent), linear-gradient(#000, #000);
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+}
+.beam {
+  background: linear-gradient(to left, var(--color-primary), color-mix(in srgb, var(--color-primary) 40%, white), transparent);
+  animation: beam var(--dur) linear infinite;
+}
+@keyframes beam {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Tarjetas de proyecto: se inclinan siguiendo el cursor (--rx/--ry los escribe Proyectos.jsx) y ganan profundidad.
+   Pisa el transform de .reveal una vez que entró; el transform corto hace que la inclinación responda rápido. */
+.tilt.is-in {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    opacity 700ms var(--ease),
+    transform 250ms var(--ease),
+    box-shadow 400ms var(--ease);
+}
+.tilt:hover {
+  transition-delay: 0s !important; /* Reveal escalona la entrada con un delay inline; acá frenaría la inclinación */
+  box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+/* Portada para proyectos sin captura: halo del acento sobre una grilla fina. */
+.cover-placeholder {
+  background:
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 55%),
+    linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--color-surface-2);
+}
+
+/* Destello del botón principal: sin overflow:hidden, para no recortar el globito "Ya estás ahí". */
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.35) 50%, transparent 60%) 150% 0 / 250% 100%
+    no-repeat;
+  transition: background-position 800ms var(--ease);
+}
+.shine:hover::after {
+  background-position: -50% 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Animaciones infinitas: con la duración forzada a 1ms parpadearían, así que se apagan. */
   .orbit,
-  .orbit-item {
+  .orbit-item,
+  .aurora::before,
+  .aurora::after,
+  .beam {
     animation: none;
+  }
+  .beam {
+    display: none;
+  }
+  .tilt.is-in {
+    transform: none;
   }
   html {
     scroll-behavior: auto;
