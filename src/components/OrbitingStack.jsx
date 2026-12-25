@@ -36,7 +36,8 @@ export const OrbitingStack = () => {
         {anillos.map((a) => (
           <div
             key={a.size}
-            className={`orbit absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-border ${a.reverse ? "orbit-rev" : ""}`}
+            // pointer-events-none: cada anillo cubre todo su círculo y el exterior taparía los nodos de adentro
+            className={`orbit pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-border ${a.reverse ? "orbit-rev" : ""}`}
             style={{
               width: `${a.size}%`,
               height: `${a.size}%`,
@@ -55,7 +56,7 @@ export const OrbitingStack = () => {
                   aria-label={n.nombres.join(" / ")}
                   aria-pressed={activo}
                   onClick={() => setSel(n)}
-                  className={`orbit-item absolute flex size-9 -translate-1/2 items-center justify-center rounded-full border bg-surface transition-[scale,color,border-color] duration-300 hover:scale-125 hover:border-primary/50 hover:text-primary ${
+                  className={`orbit-item pointer-events-auto absolute flex size-9 -translate-1/2 items-center justify-center rounded-full border bg-surface transition-[scale,color,border-color] duration-300 hover:scale-125 hover:border-primary/50 hover:text-primary ${
                     activo ? "scale-125 border-primary text-primary" : "border-border text-muted-foreground"
                   }`}
                   style={{ left: `${50 + 50 * Math.cos(ang)}%`, top: `${50 + 50 * Math.sin(ang)}%` }}
