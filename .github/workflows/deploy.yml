@@ -3,9 +3,9 @@ name: Deploy a Hostinger
 on:
   push:
     branches: [main]
-  # Una vez por día (06:00 ART) para levantar repos nuevos o actualizados sin tocar este repo.
+  # Cada hora mira tus repos de GitHub; solo reconstruye y sube si algo cambió (ver "¿Cambiaron los proyectos?").
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -24,18 +24,44 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run lint
+
+      # GH_PORTFOLIO_TOKEN: fine-grained de solo lectura (Metadata) sobre todos tus repos.
+      - name: Traer proyectos de GitHub
+        run: node scripts/sync-github.mjs
+        env:
+          GH_PORTFOLIO_TOKEN: ${{ secrets.GH_PORTFOLIO_TOKEN }}
+
+      # En las corridas por horario se compara con el github.json publicado en el sitio: si es igual, no se despliega.
+      # La imagen de vista previa de GitHub cambia de URL sola, así que no cuenta como cambio.
+      - name: ¿Cambiaron los proyectos?
+        id: cambios
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "hay=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if ! curl -sfL https://portfolioslf.com/github.json -o vivo.json; then echo "hay=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          node -e '
+            const fs = require("fs");
+            const limpiar = (f) => JSON.stringify(JSON.parse(fs.readFileSync(f, "utf8")).map(({ image, ...r }) => r));
+            process.exit(limpiar("vivo.json") === limpiar("src/data/github.json") ? 0 : 1);
+          ' && echo "hay=false" >> "$GITHUB_OUTPUT" || echo "hay=true" >> "$GITHUB_OUTPUT"
+
+      - if: steps.cambios.outputs.hay == 'true'
+        run: npm run lint
 
       # Las claves de EmailJS se incrustan en la build; sin ellas el formulario muestra el error.
-      # GH_PORTFOLIO_TOKEN: fine-grained de solo lectura (Metadata) sobre todos tus repos; el prebuild trae los proyectos.
-      - run: npm run build
+      - if: steps.cambios.outputs.hay == 'true'
+        run: npm run build
         env:
           GH_PORTFOLIO_TOKEN: ${{ secrets.GH_PORTFOLIO_TOKEN }}
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
 
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      # Copia de los datos publicados, para que la próxima corrida sepa si hubo cambios
+      - if: steps.cambios.outputs.hay == 'true'
+        run: cp src/data/github.json dist/github.json
+
+      - if: steps.cambios.outputs.hay == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
