@@ -118,17 +118,18 @@ export const proyectos = [
   },
   {
     gh: "popcorn",
-    title: "Popcorn",
+    title: "ArgenPelis",
     fecha: "2026-04-18",
     summary:
-      "Aplicación para explorar películas, ver tendencias y guardar favoritas, conectada a una API externa.",
+      "Cartelera de películas y series con tráileres en vivo y dónde ver cada título en Argentina.",
     highlights: [
-      "Búsqueda y detalle de películas con datos en tiempo real",
-      "Lista de favoritas persistente",
-      "Interfaz responsive pensada primero para mobile",
+      "Vista previa con video al pasar el cursor y tráiler a un clic",
+      "Plataformas disponibles en Argentina para cada película o serie",
+      "Buscador con Ctrl+K, Mi lista y recomendador según el ánimo",
     ],
-    tags: ["React", "Vite", "Tailwind CSS", "API REST"],
-    image: "/projects/popcorn.webp",
+    tags: ["React 19", "Vite", "Tailwind CSS 4", "shadcn/ui", "Motion", "TMDB API"],
+    image: "/projects/argenpelis.webp",
+    demo: "https://argenpelis.portfolioslf.com",
   },
   {
     gh: "Portfolio-Moderno",
