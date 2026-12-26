@@ -4,6 +4,12 @@
 import repos from "./github.json";
 import { proyectos as manuales } from "./portfolio";
 
+// Las capturas viven en src/assets/projects: Vite les pone una huella del contenido en el nombre, así una
+// captura nueva nunca queda tapada por la caché del navegador (el hosting las guarda 7 días).
+// En portfolio.js se siguen escribiendo como "/projects/<nombre>.webp".
+const capturas = import.meta.glob("../assets/projects/*.webp", { eager: true, query: "?url", import: "default" });
+const resolverImagen = (img) => (img?.startsWith("/projects/") ? capturas[`../assets/projects/${img.slice(10)}`] ?? img : img);
+
 // "aprende-programando" → "Aprende Programando"; las siglas ("TPM") quedan igual.
 const titulo = (nombre) => nombre.split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
@@ -26,4 +32,5 @@ const soloManuales = manuales.filter((p) => !p.gh);
 // El más actualizado primero (último push en GitHub); sin esa fecha, la de creación. Fechas "AAAA-MM-DD".
 export const proyectos = [...desdeGithub, ...soloManuales]
   .filter((p) => !p.oculto)
+  .map((p) => ({ ...p, image: resolverImagen(p.image) }))
   .sort((a, b) => (b.actualizado ?? b.fecha).localeCompare(a.actualizado ?? a.fecha));

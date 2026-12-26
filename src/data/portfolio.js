@@ -5,7 +5,7 @@
 // `gh` es el nombre del repo y todo lo que pongas pisa lo que trae GitHub (title, summary, highlights, tags,
 // image, fecha, status, demo). Sin `gh`, la entrada es un proyecto que no está en GitHub.
 // Ocultar un proyecto hasta que esté pulido: `oculto: true` acá, o el topic "oculto" en el repo de GitHub.
-// `image`: captura 16:9 .webp en /public/projects; sin ella se usa la vista previa de GitHub (o un placeholder).
+// `image`: captura 16:9 .webp en src/assets/projects; sin ella se usa la vista previa de GitHub (o un placeholder).
 // `fecha` ("AAAA-MM-DD", inicio del proyecto) ordena la grilla; si falta, se usa la creación del repo.
 // `esteSitio: true` marca a este portfolio: su "Ver sitio" avisa "Ya estás ahí" en vez de abrir otra pestaña.
 

@@ -30,7 +30,7 @@ La grilla se arma sola desde GitHub: `scripts/sync-github.mjs` corre antes de ca
 - Repos públicos: aparecen todos (sin forks ni el repo de perfil).
 - Repos privados: solo si tienen *homepage* (sitio publicado). El código privado nunca se linkea.
 - Ocultar uno hasta que esté pulido: topic `oculto` en el repo de GitHub, o `oculto: true` en su entrada de `src/data/portfolio.js`.
-- Mejorar la tarjeta: en `proyectos` de `portfolio.js`, una entrada con `gh: "<nombre-del-repo>"` pisa lo que trae GitHub (`title`, `summary`, `highlights`, `tags`, `image`, `fecha`, `status`). La captura va en `public/projects/<nombre>.webp` (16:9); sin ella se usa la vista previa del repo.
+- Mejorar la tarjeta: en `proyectos` de `portfolio.js`, una entrada con `gh: "<nombre-del-repo>"` pisa lo que trae GitHub (`title`, `summary`, `highlights`, `tags`, `image`, `fecha`, `status`). La captura va en `src/assets/projects/<nombre>.webp` (16:9); sin ella se usa la vista previa del repo.
 
 Token: en local se usa el de `gh auth login`; en CI, el secret `GH_PORTFOLIO_TOKEN` (fine-grained, solo lectura, permiso *Metadata* sobre todos tus repos). Sin él, el deploy falla en vez de publicar un portfolio vacío.
 
