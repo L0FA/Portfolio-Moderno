@@ -23,7 +23,7 @@ const desdeGithub = repos.map((r) => {
 
 const soloManuales = manuales.filter((p) => !p.gh);
 
-// Más reciente primero; las fechas son "AAAA-MM-DD".
+// El más actualizado primero (último push en GitHub); sin esa fecha, la de creación. Fechas "AAAA-MM-DD".
 export const proyectos = [...desdeGithub, ...soloManuales]
   .filter((p) => !p.oculto)
-  .sort((a, b) => b.fecha.localeCompare(a.fecha));
+  .sort((a, b) => (b.actualizado ?? b.fecha).localeCompare(a.actualizado ?? a.fecha));
