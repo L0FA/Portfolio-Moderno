@@ -60,7 +60,11 @@ jobs:
       - if: steps.cambios.outputs.hay == 'true'
         run: cp src/data/github.json dist/github.json
 
-      - if: steps.cambios.outputs.hay == 'true'
+      # Hostinger a veces no contesta la conexión FTP: si el primer intento falla, se espera y se reintenta una vez.
+      - name: Subir por FTP
+        id: ftp
+        if: steps.cambios.outputs.hay == 'true'
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -71,3 +75,20 @@ jobs:
           security: loose
           local-dir: ./dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          timeout: 120000
+
+      - if: steps.ftp.outcome == 'failure'
+        run: sleep 120
+
+      - name: Subir por FTP (reintento)
+        if: steps.ftp.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          timeout: 120000
